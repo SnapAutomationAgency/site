@@ -932,10 +932,10 @@ body{margin:0;overflow-x:hidden}
     <h2>Here's how it works.</h2>
     <div class="how">
       <div class="steps">
-        <div class="step"><div class="n">1</div><div><h3>You tell us what's eating your time</h3><p>Write it the way you'd explain it to a new hire. We work out the details and send back a short plan for you to approve.</p></div></div>
-        <div class="step on"><div class="n">2</div><div><h3>We build it, one at a time</h3><p>AI employees and automated systems, in the order you choose. Our target is two to three days for a simple build, up to two weeks for a complex one. You see a demo before anything goes live.</p></div></div>
-        <div class="step"><div class="n">3</div><div><h3>We keep it running</h3><p>On the build plan, everything we've built is watched and repaired at no extra charge. Done building? A separate support plan, from $175 a month, covers maintenance, oversight and fine-tuning.</p></div></div>
-        <div class="step"><div class="n">4</div><div><h3>You send the next one</h3><p>Add to your list whenever something comes to mind. Each month, a little more of the routine work is off your plate.</p></div></div>
+        <div class="step"><div class="n">1</div><div><h3>Tell us what's eating your time</h3><p>Write it the way you'd explain it to a new hire. We work out the details and send back a short plan for you to approve.</p></div></div>
+        <div class="step on"><div class="n">2</div><div><h3>We build it</h3><p>AI employees and automated systems, one at a time, in the order you choose. Our target is two to three days for a simple build, up to two weeks for a complex one. You see a demo before anything goes live.</p></div></div>
+        <div class="step"><div class="n">3</div><div><h3>You send the next one</h3><p>Add to your list whenever something comes to mind. While we're building, everything already live is watched and repaired at no extra charge.</p></div></div>
+        <div class="step"><div class="n">4</div><div><h3>Done building? We keep it running</h3><p>Switch to a support plan, from $175 a month. It covers maintenance, oversight and fine-tuning for everything we've built.</p></div></div>
       </div>
       <div class="card queue" aria-label="Example of a client's request list">
         <div class="qlabel"><span>Building now</span><span class="one">Only 1 at a time</span></div>
@@ -1738,8 +1738,8 @@ body{margin:0;overflow-x:hidden}
   var states=[
     {slot:null,wait:[[A,'Just added',1],[B,'2nd'],[C,'3rd'],[D,'4th']],live:[[L1],[L2]]},
     {slot:[A,62],wait:[[B,'Next'],[C,'2nd'],[D,'3rd']],live:[[L1],[L2]]},
-    {slot:[B,28],wait:[[C,'Next'],[D,'2nd']],live:[[A,1],[L1],[L2]]},
-    {slot:[B,70],wait:[[C,'Next'],[D,'2nd'],[E,'Just added',1]],live:[[A],[L1],[L2]]}];
+    {slot:[B,28],wait:[[C,'Next'],[D,'2nd'],[E,'Just added',1]],live:[[A,1],[L1],[L2]]},
+    {slot:null,none:'All built. Add a request whenever you like.',wait:[],live:[[D,1],[C,1],[B,1],[A],[L1]]}];
   var TL={};TL[A]=['HubSpot','OpenAI','Gmail'];TL[B]=['Google Sheets','OpenAI','Gmail'];TL[C]=['QuickBooks','Gmail'];TL[D]=['Twilio','Google Sheets'];TL[E]=['Google Sheets','Slack'];TL[L1]=['Google Calendar','Twilio'];TL[L2]=['HubSpot','Slack'];
   var LOGO={};$$('.orbit .oi').forEach(function(x){var g=x.querySelector('svg');if(g)LOGO[x.getAttribute('data-n')]=g.outerHTML});
   function lg(t){return '<span class="lg" aria-hidden="true">'+(TL[t]||[]).map(function(n){return LOGO[n]?'<b title="'+n+'">'+LOGO[n]+'</b>':''}).join('')+'</span>'}
@@ -1747,8 +1747,8 @@ body{margin:0;overflow-x:hidden}
   function setStep(i){
     if(i===cur)return;cur=i;var st=states[i];
     steps.forEach(function(s,k){s.classList.toggle('on',k===i)});
-    slot.innerHTML=st.slot?'<div class="q active"><span class="ring"></span>'+lg(st.slot[0])+'<span>'+st.slot[0]+'</span><small>In progress</small><div class="bar"><i style="width:'+st.slot[1]+'%"></i></div></div>':'<div class="q empty">Your next request starts here</div>';
-    wait.innerHTML=st.wait.map(function(w){return qrow(w[0],w[1],w[2]?'fresh':'')}).join('');
+    slot.innerHTML=st.slot?'<div class="q active"><span class="ring"></span>'+lg(st.slot[0])+'<span>'+st.slot[0]+'</span><small>In progress</small><div class="bar"><i style="width:'+st.slot[1]+'%"></i></div></div>':'<div class="q empty">'+(st.none||'Your next request starts here')+'</div>';
+    wait.innerHTML=st.wait.map(function(w){return qrow(w[0],w[1],w[2]?'fresh':'')}).join('')||'<div class="q empty">Nothing waiting</div>';
     live.innerHTML=st.live.map(function(l){return qrow(l[0],'Live','live'+(l[1]?' fresh':''))}).join('');
   }
   var hs=$('.howsec'),pinMq=window.matchMedia('(min-width:901px) and (min-height:800px)');
