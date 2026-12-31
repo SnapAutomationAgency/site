@@ -1537,6 +1537,12 @@ body{margin:0;overflow-x:hidden}
   var HOOK='https://services.leadconnectorhq.com/hooks/8qSWg0PzZOq0zVyG5rS4/webhook-trigger/e3ee0776-e947-559e-ae83-7e9ad232e403';
   /* Private test link: adding ?agent=retell to the page address sends the form to the Retell version of Jasper (a Make scenario) instead of GoHighLevel, and shows the instant-call form at any hour (Retell has no calling-hours limit). Everyone else gets the GoHighLevel version. */
   if(/[?&]agent=retell/.test(location.search))HOOK='https://hook.us2.make.com/zlm2nrg07yis1y1csytmy312urjmkqab';
+  /* Knowledge base: every form submission is also filed as a document in that lead's own folder (a Make scenario that writes to Google Drive), so the whole history with a lead starts at the form. It never blocks or changes the form. */
+  var KB='https://hook.us2.make.com/i3tv37967gs6o25apd7h8sikj47mjv7f';
+  function kb(d,how){if(!KB)return;try{var key=(d.get('phone')||'').replace(/\D/g,'').slice(-10);if(key.length<7)return;
+    var t='Booking form, sent from the website ('+how+')\n\n';d.forEach(function(v,k){if(v)t+=k.replace(/_/g,' ')+': '+v+'\n'});
+    t+='page: '+location.href.split('#')[0]+'\n';
+    fetch(KB,{method:'POST',mode:'no-cors',body:new URLSearchParams({key:key,first_name:d.get('first_name')||'',email:d.get('email')||'',doc_name:'Booking form',doc_content:t})})}catch(e){}}
   var Q=true,qf=$('.bquick'),qd=$('.bqdone'),qerr=$('.bq-err'),bsent=false;
   function qlive(){var m=/[?&]flow=(call|steps)/.exec(location.search);if(m)return m[1]==='call';if(/[?&]agent=retell/.test(location.search))return true;var d=new Date(),n=d.getHours()*60+d.getMinutes();return n>=CALL_FROM&&n<CALL_TO}
   function qmode(){Q=qlive();if(book)book.classList.toggle('bq',Q);$$('[data-when]').forEach(function(x){x.hidden=x.getAttribute('data-when')!==(Q?'call':'steps')})}
@@ -1550,6 +1556,7 @@ body{margin:0;overflow-x:hidden}
     var sum='Answered online (may have picked a time already). Takes their time: '+(tm.join('; ')||'not given')+'. Tools: '+(tl.join(', ')||'not given')+'. Team size: '+lab('team_size')+'. Budget of $3,950 a month: '+lab('budget')+'. Wants to start: '+(lab('timing')||'not asked')+'.'+(f('role')?' Role: '+f('role')+'.':'')+(f('website')?' Website: '+f('website')+'.':'');
     var data=new URLSearchParams({first_name:f('name').split(/\s+/)[0],full_name:f('name'),phone:ph,email:f('email').toLowerCase(),help_with:sum,consent:'yes',consent_text:book.querySelector('.callbox span').textContent.trim(),consent_at:new Date().toISOString(),source:'website popup, question steps',lead_grade:f('lead_grade'),ai_call:f('ai_call')});
     try{fetch(url,{method:'POST',mode:'no-cors',body:data})}catch(e){}
+    kb(data,'question steps');
     try{if(window.fbq)fbq('track','Lead',{content_name:'Book a free call'})}catch(e){}
     bsent=true}
   function qgo(){var v=function(n){return qf.querySelector('[name='+n+']')},fail=function(t){qerr.textContent=t;qerr.hidden=false};
@@ -1562,6 +1569,7 @@ body{margin:0;overflow-x:hidden}
     if(HOOK){var ph=v('q_phone').value.replace(/[^\d+]/g,'');if(/^\d{10}$/.test(ph))ph='+1'+ph;
       var data=new URLSearchParams({first_name:v('q_name').value.trim(),phone:ph,email:v('q_email').value.trim().toLowerCase(),help_with:v('q_help').value.trim(),consent:'yes',consent_text:qf.querySelector('.consent span').textContent.trim(),consent_at:new Date().toISOString(),source:'website popup'});
       try{fetch(HOOK,{method:'POST',mode:'no-cors',body:data})}catch(e){}
+      kb(data,/[?&]agent=retell/.test(location.search)?'instant call, Retell':'instant call');
       try{if(window.fbq)fbq('track','Lead',{content_name:'Book a free call'})}catch(e){} /* tells Meta a call was requested; sends no personal details */
       var pv=$('.bq-preview');if(pv)pv.hidden=true}
     qerr.hidden=true;$('#snap-qname').textContent=v('q_name').value.trim();qf.hidden=true;qd.hidden=false;$('.bq-close').focus()}
