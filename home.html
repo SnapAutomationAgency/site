@@ -196,6 +196,9 @@
 .snap .hs-tabs{display:flex;justify-content:center;gap:4px;width:max-content;max-width:100%;margin:22px auto 0;padding:5px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px -22px rgba(10,15,36,.5)}
 .snap .hs-tabs button{font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:none;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;transition:background .25s,color .25s}
 .snap .hs-tabs button.on{background:var(--navy);color:#fff}
+.snap .hs-tabs[hidden]{display:none}
+.snap .hs-mode{margin:0 auto 18px}
+.snap .hs-mode button.on{background:var(--blue)}
 .snap .hs-tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .snap .hs-note{margin:10px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
 .snap .ph{position:relative;width:300px;max-width:100%;height:590px;display:flex;flex-direction:column;background:#fff;border:9px solid var(--navy);border-radius:46px;overflow:hidden;
@@ -774,7 +777,7 @@ body{margin:0;overflow-x:hidden}
   <div class="wrap">
     <div>
       <p class="kicker fade">Custom AI Employees | Automated Systems</p>
-      <h1 aria-label="Hire us to automate everything."><span class="ln" aria-hidden="true"><span>Hire us to</span></span><span class="ln" aria-hidden="true"><span data-tw2>automate</span></span><span class="ln" aria-hidden="true"><span><em>everything</em><span data-twd>.</span></span></span></h1>
+      <h1 aria-label="Hire us to build custom AI employees and automate everything."><span class="ln" aria-hidden="true"><span>Hire us to</span></span><span class="ln" aria-hidden="true"><span data-tw2>build custom</span></span><span class="ln" aria-hidden="true"><span><em>AI employees</em><span data-twd>.</span></span></span></h1>
       <p class="lead fade">We build custom AI employees and automated systems that make running your business easier.<span class="lead2">Text your AI employees to get work done, and let your automated systems handle the rest.</span></p>
       <div class="cta fade">
         <a class="btn" href="#audit">Book a free call</a>
@@ -783,6 +786,7 @@ body{margin:0;overflow-x:hidden}
       <p class="hero-loc fade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Remote setup anywhere in the US.</p>
     </div>
     <div class="stage fade">
+      <div class="hs-tabs hs-mode"><button type="button" class="on">AI employees</button><button type="button">Automated systems</button></div>
       <div class="hs">
       <div class="hs-slide on">
         <div class="phw" data-apps>
@@ -806,7 +810,8 @@ body{margin:0;overflow-x:hidden}
       </div>
       </div>
       </div>
-      <div class="hs-tabs"><button type="button" class="on">Quote</button><button type="button">Schedule</button><button type="button">Numbers</button><button type="button">Runs itself</button></div>
+      <div class="hs-tabs" data-row><button type="button" class="on">Quote</button><button type="button">Schedule</button><button type="button">Numbers</button></div>
+      <div class="hs-tabs" data-row hidden><button type="button">Sales</button><button type="button">Operations</button><button type="button">Finance</button><button type="button">Marketing</button></div>
       <p class="hs-note">Example workflows</p>
     </div>
   </div>
@@ -1600,7 +1605,7 @@ body{margin:0;overflow-x:hidden}
     fbox.innerHTML=st[1].map(function(r){return '<div class="flow"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+HI[r[0]]+'"/></svg></span><span class="ft"><b>'+r[1]+'</b> '+r[2]+'</span><span class="st">Done</span></div>'}).join('');
     fbox.classList.remove('out');tick()}
   if(reduce){$$('.flow').forEach(function(f){f.classList.add('done')})}
-  else{tick();setInterval(function(){fbox.classList.add('out');setTimeout(function(){fk=(fk+1)%SETS.length;showSet()},380)},7000)}
+  else{tick()}
 
   /* hero card tilts toward the pointer */
   var hero=$('.hero'),hc=$('.hero-card');
@@ -1616,7 +1621,7 @@ body{margin:0;overflow-x:hidden}
     [['u','Send Dana the quote for the deck job.'],['t','Google Docs','Site visit notes found'],['t','QuickBooks','Estimate drafted'],['a','The deck comes to $4,850. Send it to Dana now?'],['u','Send it.'],['t','Gmail','Estimate sent to Dana'],['a',"Sent. I'll nudge her on Thursday if she hasn't replied."]],
     [['u','What does tomorrow look like?'],['t','Google Calendar','5 jobs checked'],['a','Five jobs. The 2pm overlaps with the Ortiz install. Move it to 4pm?'],['u','Yes.'],['t','Google Calendar','2pm job moved to 4pm'],['t','Gmail','Customer told'],['a','Done. The customer confirmed 4pm.']],
     [['u','How did we do this week?'],['t','Stripe','14 payments added up'],['t','QuickBooks','Open invoices checked'],['a','$18,400 came in. Three invoices are still open, $2,150 in all. Remind those three?'],['u','Yes please.'],['t','Gmail','3 reminders sent'],['t','Google Sheets','Weekly sheet updated'],['a',"Sent. You'll get this summary every Friday at 4."]]];
-  var chat=$('[data-chat]'),pin=$('[data-phin]'),psend=$('.ph-send'),pstat=$('[data-phs]'),hsS=$$('.hs-slide'),hsT=$$('.hs-tabs button'),
+  var chat=$('[data-chat]'),pin=$('[data-phin]'),psend=$('.ph-send'),pstat=$('[data-phs]'),hsS=$$('.hs-slide'),hsM=$$('.hs-mode button'),hsR=$$('[data-row]'),hsT=$$('[data-row] button'),
       hsRun=0,hsTimers=[],hsA={};
   [['Google Calendar','l p1'],['Gmail','l p2'],['Google Docs','l p3'],['QuickBooks','r p1'],['Stripe','r p2'],['Google Sheets','r p3']].forEach(function(a){
     var e=document.createElement('span'),lg=$('.oi[data-n="'+a[0]+'"] svg');e.className='pa '+a[1];e.setAttribute('aria-hidden','true');if(lg)e.appendChild(lg.cloneNode(true));$('[data-apps]').appendChild(e);hsA[a[0]]=e});
@@ -1641,38 +1646,43 @@ body{margin:0;overflow-x:hidden}
       hsLater(function(){chat.removeChild(dots);chat.appendChild(hsEl(st));pstat.textContent='Online';next(1500)},700)}}
   function hsPlay(k,end){chat.classList.add('out');
     hsLater(function(){chat.innerHTML='';chat.classList.remove('out');hsIdle();hsApps();hsStep(SC[k],0,end)},380)}
-  function hsGo(n){hsStop();n=n%(SC.length+1);var card=n===SC.length;
-    hsS.forEach(function(x,i){x.classList.toggle('on',i===(card?1:0))});hsT.forEach(function(x,i){x.classList.toggle('on',i===n)});
-    if(card)hsLater(function(){hsGo(0)},8500);else hsPlay(n,function(){hsGo(n+1)})}
-  hsT.forEach(function(b,i){b.addEventListener('click',function(){
-    if(reduce){hsS.forEach(function(x,k){x.classList.toggle('on',k===(i===SC.length?1:0))});hsT.forEach(function(x,k){x.classList.toggle('on',k===i)});
-      if(i<SC.length){chat.innerHTML='';SC[i].forEach(function(st){var e=hsEl(st);e.classList.add('done');chat.appendChild(e)})}}
-    else hsGo(i)})});
-  if(reduce){SC[0].forEach(function(st){var e=hsEl(st);e.classList.add('done');chat.appendChild(e)})}
-  else hsGo(0);
 
-  /* headline: the last two lines type out, delete, and type the next thing we build */
+  /* headline: the last two lines delete and retype to match what the graphic is showing */
   var tw2=$('[data-tw2]'),twE=$('.hero h1 em'),twD=$('[data-twd]'),h1=$('.hero h1'),
-      TW=[['automate','everything'],['build custom','AI employees']];
+      TW=[['build custom','AI employees'],['automate','everything']],twTok=0,twNow=TW[0][0]+'\n'+TW[0][1],
+      caret=document.createElement('span');caret.className='caret';
   function twFit(){h1.style.fontSize='';var box=h1.parentNode.clientWidth,fs=parseFloat(getComputedStyle(h1).fontSize),
       m=document.createElement('span'),w=0;m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0';h1.appendChild(m);
     TW.forEach(function(t){m.style.fontStyle='normal';m.textContent=t[0];w=Math.max(w,m.offsetWidth);m.style.fontStyle='italic';m.textContent=t[1]+'.';w=Math.max(w,m.offsetWidth+fs*.12)});
     h1.removeChild(m);if(w>box)h1.style.fontSize=Math.floor(fs*box/w)+'px'}
   twFit();window.addEventListener('resize',twFit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(twFit);
-  if(!reduce){
-    var caret=document.createElement('span');caret.className='caret';
-    var twSet=function(a,b,dot){tw2.textContent=a;
-      twE.innerHTML=b.split('').map(function(c){return c===' '?' ':'<span class="ch">'+c+'</span>'}).join('');
-      twD.textContent=dot?'.':'';(b||dot?twD.parentNode:tw2).appendChild(caret)};
-    var twK=0,twRun=function(){var cur=TW[twK],nx=TW[(twK+1)%TW.length],full=cur[0]+'\n'+cur[1],n=full.length,dot=true,
-        cut=function(str,k){var p=str.slice(0,k).split('\n');return [p[0],p[1]||'']};
-      (function del(){if(dot){dot=false}else n--;var c=cut(full,n);twSet(c[0],c[1],false);
-        if(n>0)setTimeout(del,34);
-        else{var t=nx[0]+'\n'+nx[1],k=0;setTimeout(function ty(){k++;var c=cut(t,k);twSet(c[0],c[1],false);
-          if(k<t.length)setTimeout(ty,62);
-          else setTimeout(function(){twSet(nx[0],nx[1],true);twK=(twK+1)%TW.length;setTimeout(twRun,3400)},120)},260)}})()};
-    setTimeout(function(){root.classList.add('settled');twSet(TW[0][0],TW[0][1],true);setTimeout(twRun,2200)},2600);
-  }
+  function twSet(str,dot){var p=str.split('\n'),a=p[0],b=p[1]||'';tw2.textContent=a;
+    twE.innerHTML=b.split('').map(function(c){return c===' '?' ':'<span class="ch">'+c+'</span>'}).join('');
+    twD.textContent=dot?'.':'';(b||dot?twD.parentNode:tw2).appendChild(caret);twNow=str}
+  function twTo(i){var want=TW[i][0]+'\n'+TW[i][1],tok=++twTok;
+    if(reduce){twSet(want,true);if(caret.parentNode)caret.parentNode.removeChild(caret);return}
+    if(twNow===want&&twD.textContent)return;
+    root.classList.add('settled');
+    (function del(){if(tok!==twTok)return;
+      if(twNow.length&&want.indexOf(twNow)!==0){twSet(twNow.slice(0,-1),false);setTimeout(del,30);return}
+      (function ty(){if(tok!==twTok)return;
+        if(twNow.length<want.length){twSet(want.slice(0,twNow.length+1),false);setTimeout(ty,55)}else twSet(want,true)})()})()}
+
+  /* one loop: three texting jobs on the phone, then four sets of automated systems on the card */
+  function hsMark(n){var card=n>=SC.length;
+    hsS.forEach(function(x,i){x.classList.toggle('on',i===(card?1:0))});hsM.forEach(function(x,i){x.classList.toggle('on',i===(card?1:0))});
+    hsR.forEach(function(x,i){x.hidden=i!==(card?1:0)});hsT.forEach(function(x,i){x.classList.toggle('on',i===n)});twTo(card?1:0);return card}
+  function hsGo(n){hsStop();n=n%(SC.length+SETS.length);var was=hsS[1].classList.contains('on'),card=hsMark(n);
+    if(!card){hsPlay(n,function(){hsGo(n+1)});return}
+    fk=n-SC.length;if(was){fbox.classList.add('out');hsLater(showSet,380)}else showSet();
+    hsLater(function(){hsGo(n+1)},5600)}
+  function hsStill(n){var card=hsMark(n);
+    if(card){fk=n-SC.length;showSet();$$('.flow').forEach(function(f){f.classList.add('done')})}
+    else{chat.innerHTML='';SC[n].forEach(function(st){var e=hsEl(st);e.classList.add('done');chat.appendChild(e)})}}
+  var hsPick=reduce?hsStill:hsGo;
+  hsT.forEach(function(b,i){b.addEventListener('click',function(){hsPick(i)})});
+  hsM.forEach(function(b,i){b.addEventListener('click',function(){hsPick(i?SC.length:0)})});
+  hsPick(0);
 
   /* how it works: the request list changes with the step, driven by scroll through the pinned section */
   var steps=$$('.step'),slot=$('[data-slot]'),wait=$('[data-wait]'),live=$('[data-live]'),cur=-1;
@@ -1710,7 +1720,7 @@ body{margin:0;overflow-x:hidden}
   /* each letter of "everything" turns to face the pointer */
   var word=$('.hero h1 em');
   if(word&&!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-    word.innerHTML=word.textContent.split('').map(function(c){return '<span class="ch">'+c+'</span>'}).join('');
+    word.innerHTML=word.textContent.split('').map(function(c){return c===' '?' ':'<span class="ch">'+c+'</span>'}).join('');
     setTimeout(function(){root.classList.add('settled')},1700);
     var chs=[],px=0,py=0,lw=false;
     function look(){lw=false;chs=$$('.hero h1 .ch');
