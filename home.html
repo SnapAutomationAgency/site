@@ -1654,7 +1654,7 @@ body{margin:0;overflow-x:hidden}
   function twFit(){h1.style.fontSize='';var box=h1.parentNode.clientWidth,fs=parseFloat(getComputedStyle(h1).fontSize),
       m=document.createElement('span'),w=0;m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0';h1.appendChild(m);
     TW.forEach(function(t){m.style.fontStyle='normal';m.textContent=t[0];w=Math.max(w,m.offsetWidth);m.style.fontStyle='italic';m.textContent=t[1]+'.';w=Math.max(w,m.offsetWidth+fs*.12)});
-    h1.removeChild(m);if(w>box)h1.style.fontSize=Math.floor(fs*box/w)+'px'}
+    h1.removeChild(m);box*=.9;if(w>box)h1.style.fontSize=Math.floor(fs*box/w)+'px'}
   twFit();window.addEventListener('resize',twFit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(twFit);
   function twSet(str,dot){var p=str.split('\n'),a=p[0],b=p[1]||'';tw2.textContent=a;
     twE.innerHTML=b.split('').map(function(c){return c===' '?' ':'<span class="ch">'+c+'</span>'}).join('');
