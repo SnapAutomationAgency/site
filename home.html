@@ -252,6 +252,9 @@
 .snap .hs-tabs button{font-size:13.5px;padding:9px 14px}
 @media (max-width:520px){.snap .ph{width:246px}.snap .pt{width:96%}.snap .pm{max-width:90%}.snap .pa{width:36px;height:36px;border-radius:11px}.snap .pa svg{width:18px;height:18px}.snap .pa::before{width:8px}.snap .hs-tabs button{font-size:13px;padding:9px 10px}}
 .snap .hero .lead2{display:block;margin-top:10px}
+.snap .hero-card{min-height:590px;display:flex;flex-direction:column}
+.snap .hero-card h3{margin-top:auto;padding-top:22px}
+@media (max-width:900px){.snap .hero-card{min-height:540px}}
 /* headline that types itself */
 .snap .hero h1 .ln{min-height:1.06em;white-space:nowrap}
 .snap .hero h1 .caret{display:inline-block;width:.06em;height:.78em;margin-left:.04em;background:var(--blue);vertical-align:-.04em;animation:snap-caret 1s steps(1) infinite}
@@ -804,6 +807,7 @@ body{margin:0;overflow-x:hidden}
         <div class="flow"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19v-1a4 4 0 0 0-8 0v1 M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span><span class="ft"><b>New lead</b> answered in under a minute</span><span class="st">Done</span></div>
         <div class="flow"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M9 12h7 M9 16h7"/></svg></span><span class="ft"><b>Quote</b> drafted from the site visit notes</span><span class="st">Done</span></div>
         <div class="flow"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg></span><span class="ft"><b>Follow-up</b> sent to a lead who went quiet</span><span class="st">Done</span></div>
+        <div class="flow"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"/></svg></span><span class="ft"><b>Sales call</b> booked on your calendar</span><span class="st">Done</span></div>
         </div>
         <h3>One flat rate.</h3>
         <p class="muted">As many requests as you can think of, built one at a time.</p>
@@ -1595,10 +1599,10 @@ body{margin:0;overflow-x:hidden}
   var HI={person:'M16 19v-1a4 4 0 0 0-8 0v1 M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',doc:'M6 3h9l4 4v14H6z M9 12h7 M9 16h7',mail:'M3 6h18v12H3z M3 7l9 6 9-6',cal:'M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4',tasks:'M10 6h10 M10 12h10 M10 18h10 M4 6l1 1 2-2 M4 12l1 1 2-2 M4 18l1 1 2-2',
     sync:'M4 9a8 8 0 0 1 14-3l2 2 M20 15a8 8 0 0 1-14 3l-2-2 M20 4v4h-4 M4 20v-4h4',money:'M12 3v18 M16 8c0-1.7-1.8-2.5-4-2.5S8 6.5 8 8.3c0 4 8 2 8 6 0 1.8-1.8 2.7-4 2.7s-4-.9-4-2.5',
     chart:'M4 20V10 M10 20V4 M16 20v-7 M21 20H3',star:'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z',post:'M4 10v4h3l6 4V6l-6 4z M17 9a4 4 0 0 1 0 6'};
-  var SETS=[['Sales',[['person','New lead','answered in under a minute'],['doc','Quote','drafted from the site visit notes'],['mail','Follow-up','sent to a lead who went quiet']]],
-    ['Operations',[['cal','New job','added to the schedule'],['tasks','Meeting notes','turned into tasks'],['sync','Customer details','copied to every system']]],
-    ['Finance',[['money','Overdue invoice','reminder sent'],['doc','Receipt','filed and matched'],['chart','Weekly numbers','sent to the owner']]],
-    ['Marketing',[['star','Review request','sent after the job'],['post','Social post','drafted from job photos'],['mail','Newsletter','drafted for your approval']]]];
+  var SETS=[['Sales',[['person','New lead','answered in under a minute'],['doc','Quote','drafted from the site visit notes'],['mail','Follow-up','sent to a lead who went quiet'],['cal','Sales call','booked on your calendar']]],
+    ['Operations',[['cal','New job','added to the schedule'],['tasks','Meeting notes','turned into tasks'],['sync','Customer details','copied to every system'],['mail','Daily summary','sent to the team']]],
+    ['Finance',[['money','Overdue invoice','reminder sent'],['doc','Receipt','filed and matched'],['chart','Weekly numbers','sent to the owner'],['sync','Payments','matched to invoices']]],
+    ['Marketing',[['star','Review request','sent after the job'],['post','Social post','drafted from job photos'],['mail','Newsletter','drafted for your approval'],['chart','Ad results','sent every morning']]]];
   var fbox=$('.flows'),fcat=$('.hc-cat'),fk=0;
   function tick(){$$('.flow').forEach(function(f,i){setTimeout(function(){f.classList.add('done')},900+i*1100)})}
   function showSet(){var st=SETS[fk];fcat.textContent=st[0];
