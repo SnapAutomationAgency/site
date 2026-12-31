@@ -1097,7 +1097,6 @@ body{margin:0;overflow-x:hidden}
         <div><b id="snap-hy">1,560</b><span>hours back every year</span></div>
         <div><b id="snap-yr">$117,000</b><span>value of those hours</span></div>
       </div>
-      <p class="calc-vs">That's <b id="snap-be">195 working days</b> back each year.</p>
     </div>
   </div>
 </section>
@@ -1105,7 +1104,7 @@ body{margin:0;overflow-x:hidden}
 <!-- The outcome: what the hours are for. Clay icons loop past and bob gently. -->
 <section id="time-back" class="love">
   <div class="wrap">
-    <h2 class="rv">Spend more time doing what you love.</h2>
+    <h2 class="rv">That's <span id="snap-be" style="color:var(--blue)">195</span> more days a year doing the things you love.</h2>
   </div>
   <div class="lvs"><div class="lvrow" style="--n:2"><figure class="lv"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="ski"></video><figcaption>Skiing</figcaption></figure><figure class="lv"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="grow"></video><figcaption>Growing the business</figcaption></figure><figure class="lv"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="read"></video><figcaption>Reading</figcaption></figure><figure class="lv"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="fish"></video><figcaption>Fishing</figcaption></figure><figure class="lv"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="bake"></video><figcaption>Baking</figcaption></figure><figure class="lv"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="family"></video><figcaption>Time with family</figcaption></figure><figure class="lv"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="hike"></video><figcaption>Hiking</figcaption></figure><figure class="lv"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="nap"></video><figcaption>Napping</figcaption></figure><figure class="lv"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="cook"></video><figcaption>Cooking</figcaption></figure><figure class="lv" aria-hidden="true"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="ski"></video><figcaption>Skiing</figcaption></figure><figure class="lv" aria-hidden="true"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="grow"></video><figcaption>Growing the business</figcaption></figure><figure class="lv" aria-hidden="true"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="read"></video><figcaption>Reading</figcaption></figure><figure class="lv" aria-hidden="true"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="fish"></video><figcaption>Fishing</figcaption></figure><figure class="lv" aria-hidden="true"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="bake"></video><figcaption>Baking</figcaption></figure><figure class="lv" aria-hidden="true"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="family"></video><figcaption>Time with family</figcaption></figure><figure class="lv" aria-hidden="true"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="hike"></video><figcaption>Hiking</figcaption></figure><figure class="lv" aria-hidden="true"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="nap"></video><figcaption>Napping</figcaption></figure><figure class="lv" aria-hidden="true"><video class="lvv" muted loop playsinline autoplay preload="metadata" data-clip="cook"></video><figcaption>Cooking</figcaption></figure></div></div>
 </section>
@@ -1743,7 +1742,7 @@ body{margin:0;overflow-x:hidden}
   function money(n){return '$'+fmt(n)}
   function rfill(el){el.style.setProperty('--f',((el.value-el.min)/(el.max-el.min)*100)+'%')}
   function calc(){var h=+hrs.value,r=+rate.value,be=Math.round(h*52/8);$('#snap-hrs-o').innerHTML='<b>'+h+'</b> hours';$('#snap-rate-o').innerHTML='<b>$'+r+'</b> / hour';$('#snap-hy').textContent=fmt(h*52);$('#snap-yr').textContent=money(h*r*52);rfill(hrs);rfill(rate);
-    $('#snap-be').textContent=fmt(be)+' working day'+(be===1?'':'s')}
+    $('#snap-be').textContent=fmt(be)}
   /* built systems carousel: arrows step one card and wrap at either end */
   var bt=$('.built');function btgo(d){var c=bt.firstElementChild,w=c.getBoundingClientRect().width+20,max=bt.scrollWidth-bt.clientWidth,x=bt.scrollLeft;x=d>0?(x>=max-8?0:Math.min(max,x+w)):(x<=8?max:Math.max(0,x-w));bt.scrollTo({left:x,behavior:reduce?'auto':'smooth'})}
   $('.barrow.next').addEventListener('click',function(){btgo(1)});$('.barrow.prev').addEventListener('click',function(){btgo(-1)});
