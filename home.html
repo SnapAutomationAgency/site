@@ -275,27 +275,6 @@
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .snap .card:hover::after,.snap .wcard:hover::after{opacity:1}}
 @media (prefers-reduced-motion:reduce){.snap .flowbg i::before{animation:none}}
-/* Snap: a small robot that trails the pointer. Never takes clicks; only on devices with a mouse */
-.snap .pal{position:fixed;left:0;top:0;width:24px;height:30px;z-index:150;pointer-events:none;opacity:0;transition:opacity .5s;will-change:transform;display:none}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.snap .pal{display:block}}
-.snap .pal.on{opacity:1}
-.snap .pal-b{width:24px;height:24px;transform-origin:50% 70%;will-change:transform}
-.snap .pal svg{display:block;width:24px;height:24px;overflow:visible;filter:drop-shadow(0 3px 6px rgba(18,53,201,.3));animation:snap-palbob 3.2s ease-in-out infinite}
-.snap .pal>i{position:absolute;left:5px;bottom:0;width:14px;height:4px;border-radius:50%;background:rgba(10,15,36,.22);filter:blur(3px);animation:snap-palsh 3.2s ease-in-out infinite}
-.snap .pal-e{transition:transform .18s}
-.snap .pal-o{transform-origin:32px 36px;animation:snap-palblink 5.5s infinite}
-.snap .pal-h{opacity:0}
-.snap .pal.happy .pal-o{opacity:0}.snap .pal.happy .pal-h{opacity:1}
-.snap .pal.happy svg{animation:snap-palhop .5s var(--ease) 1,snap-palbob 3.2s ease-in-out .5s infinite}
-.snap .pal.spin svg{animation:snap-palspin .6s var(--ease) 1}
-.snap .pal.sleep .pal-o{animation:none;transform:scaleY(.14)}
-.snap .pal.sleep svg{animation-duration:5.5s}
-@keyframes snap-palbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes snap-palsh{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.78);opacity:.6}}
-@keyframes snap-palblink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
-@keyframes snap-palhop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-7px) scale(1.08,.94)}70%{transform:translateY(1px) scale(.95,1.06)}100%{transform:translateY(0)}}
-@keyframes snap-palspin{from{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.15)}to{transform:rotate(360deg) scale(1)}}
-@keyframes snap-palglow{0%,100%{fill:#3ddc97}50%{fill:#b8ffe0}}
 /* headline that types itself */
 .snap .hero h1 .ln{min-height:1.06em;white-space:nowrap}
 .snap .hero h1 .caret{display:inline-block;width:.06em;height:.78em;margin-left:.04em;background:var(--blue);vertical-align:-.04em;animation:snap-caret 1s steps(1) infinite}
@@ -788,7 +767,6 @@ body{margin:0;overflow-x:hidden}
 .snap .legal-body .legal-foot{margin-top:56px;padding-top:24px;border-top:1px solid rgba(10,15,36,.1);font-size:14px;color:#55607a;max-width:none}
 </style>
 <div class="snap">
-<div class="pal" aria-hidden="true"><div class="pal-b"><svg viewBox="0 0 64 64"><defs><radialGradient id="palg" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#b9cbff"/><stop offset=".5" stop-color="#4a74ff"/><stop offset="1" stop-color="#1c3fd6"/></radialGradient></defs><circle cx="32" cy="34" r="27" fill="url(#palg)"/><g class="pal-e"><g class="pal-o"><ellipse cx="22.5" cy="35" rx="5" ry="7" fill="#0A0F24"/><ellipse cx="41.5" cy="35" rx="5" ry="7" fill="#0A0F24"/><circle cx="24.2" cy="32" r="2" fill="#fff"/><circle cx="43.2" cy="32" r="2" fill="#fff"/></g><g class="pal-h" fill="none" stroke="#0A0F24" stroke-width="3.6" stroke-linecap="round"><path d="M17 37q5.5-8 11 0"/><path d="M36 37q5.5-8 11 0"/></g></g><ellipse cx="12" cy="44" rx="4.5" ry="2.6" fill="#ff9db5" opacity=".6"/><ellipse cx="52" cy="44" rx="4.5" ry="2.6" fill="#ff9db5" opacity=".6"/><ellipse cx="22" cy="16" rx="9" ry="3.6" fill="#fff" opacity=".45" transform="rotate(-28 22 16)"/></svg></div><i></i></div>
 <div class="flowbg" aria-hidden="true"><b></b><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i></div>
 
 <div class="nav">
@@ -1805,27 +1783,6 @@ body{margin:0;overflow-x:hidden}
     if(moving)requestAnimationFrame(fStep);else frun=false}
   function fGo(){fAim();if(reduce){fcur=[];fStep();return}if(!frun){frun=true;requestAnimationFrame(fStep)}}
   if(fb.length){fGo();window.addEventListener('scroll',fGo,{passive:true});window.addEventListener('resize',function(){fcur=[];fGo()})}
-
-  /* Snap the robot: eases after the pointer, leans into the move, watches the pointer, perks up over buttons, dozes when left alone */
-  var pal=$('.pal'),palB=$('.pal-b'),palE=$('.pal-e');
-  if(pal&&!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-    var pm=null,px=0,py=0,pvx=0,prun=false,pidle=null;
-    function palStep(){if(!pm){prun=false;return}var W=window.innerWidth,H=window.innerHeight,
-        tx=Math.max(4,Math.min(W-28,pm[0]+(pm[0]>W-60?-40:18))),ty=Math.max(4,Math.min(H-34,pm[1]+(pm[1]>H-64?-44:20))),
-        dx=tx-px,dy=ty-py;px+=dx*.085;py+=dy*.085;pvx+=(dx*.085-pvx)*.2;
-      var sp=Math.min(1,Math.sqrt(dx*dx+dy*dy)/260),ex=pm[0]-(px+12),ey=pm[1]-(py+13),el=Math.sqrt(ex*ex+ey*ey)||1;
-      pal.style.transform='translate3d('+px.toFixed(1)+'px,'+py.toFixed(1)+'px,0)';
-      palB.style.transform='rotate('+Math.max(-22,Math.min(22,pvx*2.6)).toFixed(1)+'deg) scale('+(1+sp*.1).toFixed(3)+','+(1-sp*.08).toFixed(3)+')';
-      palE.style.transform='translate('+(ex/el*3).toFixed(1)+'px,'+(ey/el*2.2).toFixed(1)+'px)';
-      if(Math.abs(dx)+Math.abs(dy)>.5)requestAnimationFrame(palStep);else prun=false}
-    window.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;
-      if(!pm){px=e.clientX+18;py=e.clientY+20}pal.classList.add('on');pm=[e.clientX,e.clientY];
-      pal.classList.remove('sleep');clearTimeout(pidle);pidle=setTimeout(function(){pal.classList.add('sleep')},6000);
-      if(!prun){prun=true;requestAnimationFrame(palStep)}},{passive:true});
-    root.addEventListener('pointerover',function(e){var t=e.target.closest&&e.target.closest('a,button,summary,.btn');pal.classList.toggle('happy',!!t)},{passive:true});
-    window.addEventListener('pointerdown',function(){pal.classList.remove('spin');void pal.offsetWidth;pal.classList.add('spin');setTimeout(function(){pal.classList.remove('spin')},620)},{passive:true});
-    document.documentElement.addEventListener('mouseleave',function(){pal.classList.remove('on')});
-  }
 
   /* cards: remember where the pointer is so the border light can follow it */
   root.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.card,.wcard');if(!c)return;
